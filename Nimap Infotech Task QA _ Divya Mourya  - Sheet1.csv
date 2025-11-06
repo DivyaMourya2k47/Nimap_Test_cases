@@ -1,0 +1,29 @@
+Module,TC ID,Input,Description,Expected Result,Actual Result,Status,Bug Description,Severity,Field,Validation Rules,Observed
+LOGIN,TC_LOGIN_01,Leave both fields blank,Check required field validation,“Required field” message appears under both fields,Works correctly,Pass,No email/mobile format validation,Medium,Email ID / Mobile No,"Required field, must be valid email or 10-digit number", “Required field” shown
+,TC_LOGIN_02,Invalid email (e.g. abc),Verify email format validation,“Invalid email format” should appear,No format validation, Fail,,,Password,Required field, “Required field” shown
+,TC_LOGIN_03,Mobile number with less than 10 digits,Verify mobile number validation,“Invalid mobile number” should appear,No validation applied, Fail,,,,,
+,TC_LOGIN_04,Valid credentials,Verify successful login,Redirects to dashboard,Not testable without credentials, Pending,,,,,
+,TC_LOGIN_05,Click “Forgot Password” link,Verify navigation,Redirects to Forgot Password page,Works correctly, Pass,,,,,
+,TC_LOGIN_06,Click “Sign in with OTP”,Verify OTP navigation,Opens Sign in with OTP page,Works correctly, Pass,,,,,
+,,,,,,,,,,,
+SIGNUP,TC_SIGNUP_01,Leave all fields blank,Check required field validation,Validation messages appear for all required fields,Works correctly, Pass,Missing format validation for mobile & email,High,Name,Required; min 3 chars; alphabets only, Required validation shown
+,TC_SIGNUP_02,Invalid email (e.g. test@),Verify email format,“Invalid email” message should appear,No validation, Fail,No password creation field,Medium,Country,Default India; dropdown, Functional
+,TC_SIGNUP_03,Invalid mobile number (12345),Verify mobile number validation,“Invalid mobile number” should appear,No validation, Fail,,,Mobile No,Must be 10 digits numeric, No format validation shown
+,TC_SIGNUP_04,"Valid name, email, and mobile",Verify successful registration,Account created successfully,Backend not testable, Pending,,,Email ID,Must be valid email format, No format validation shown
+,TC_SIGNUP_05,Click Back button,Verify navigation,Returns to Login screen,Works correctly, Pass,,,,,
+,,,,,,,,,,,
+FORGOT PASSWORD,TC_FP_01,Leave field blank,Verify required field,“Required field” message displayed,Works correctly, Pass,No success feedback on submission,Medium,Email ID / Mobile No,Required, Shows required validation
+,TC_FP_02,Invalid email (e.g. abc@),Check format validation,“Invalid email format” message displayed,No validation shown, Fail,,,Format check,Should accept valid email/mobile, No format check visible
+,TC_FP_03,Valid registered email,Verify reset link sent,OTP or reset link sent successfully,Not testable, Pending,,,,,
+,TC_FP_04,Click Back button,Verify navigation,Returns to Login page,Works correctly, Pass,,,,,
+,,,,,,,,,,,
+SIGNIN WITH OTP,TC_OTP_01,Leave field blank,Verify required validation,“Required field” message displayed,Works correctly, Pass,Resend OTP button missing,High,Email/Mobile,Required, Shown
+,TC_OTP_02,Invalid email (test@),Check email format validation,“Invalid email” message displayed,No format validation shown, Fail,,,OTP,6-digit numeric only, Not visible until OTP step
+,TC_OTP_03,Valid mobile number,Verify OTP send functionality,OTP should be sent successfully,Not testable, Pending,,,,,
+,TC_OTP_04,Enter invalid OTP,Verify error handling,“Invalid OTP” message appears,Not visible, Pending,,,,,
+,TC_OTP_05,Click resend OTP,Verify resend functionality,“New OTP sent” message displayed,Resend option not visible, Fail,,,,,
+,,,,,,,,,,,
+COMMON,TC_COMMON_01,Invalid email (abc@),Verify email format validation site-wide,Should show “Invalid email” message,No validation shown, Fail,UI alignment changes when validation triggers,Low,UI Validation Style,Validation messages should be consistent in color and placement,Inconsistent styles and alignment
+,TC_COMMON_02,Mobile number <10 digits,Verify mobile number format validation,Should show “Invalid mobile number” message,No validation triggered,Fail,,,,,
+,TC_COMMON_03,Leave all mandatory fields blank,Verify required field validation,“Required field” message should appear,Works correctly,Pass,,,,,
+,TC_COMMON_04,Resize browser window,Check responsive layout behavior,Page layout should remain aligned,UI alignment shifts slightly, Partial,,,,,
